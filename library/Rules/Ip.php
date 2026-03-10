@@ -39,11 +39,11 @@ class Ip extends AbstractRule
 
         $range = ['min' => null, 'max' => null, 'mask' => null];
 
-        if (strpos($input, '-') !== false) {
-            list($range['min'], $range['max']) = explode('-', $input);
-        } elseif (strpos($input, '*') !== false) {
+        if (strpos((string) $input, '-') !== false) {
+            list($range['min'], $range['max']) = explode('-', (string) $input);
+        } elseif (strpos((string) $input, '*') !== false) {
             $this->parseRangeUsingWildcards($input, $range);
-        } elseif (strpos($input, '/') !== false) {
+        } elseif (strpos((string) $input, '/') !== false) {
             $this->parseRangeUsingCidr($input, $range);
         } else {
             throw new ComponentException('Invalid network range');
@@ -62,7 +62,7 @@ class Ip extends AbstractRule
 
     protected function fillAddress(&$input, $char = '*')
     {
-        while (substr_count($input, '.') < 3) {
+        while (substr_count((string) $input, '.') < 3) {
             $input .= '.'.$char;
         }
     }
@@ -77,11 +77,11 @@ class Ip extends AbstractRule
 
     protected function parseRangeUsingCidr($input, &$range)
     {
-        $input = explode('/', $input);
+        $input = explode('/', (string) $input);
         $this->fillAddress($input[0], '0');
 
         $range['min'] = $input[0];
-        $isAddressMask = strpos($input[1], '.') !== false;
+        $isAddressMask = strpos((string) $input[1], '.') !== false;
 
         if ($isAddressMask && $this->verifyAddress($input[1])) {
             $range['mask'] = sprintf('%032b', ip2long($input[1]));

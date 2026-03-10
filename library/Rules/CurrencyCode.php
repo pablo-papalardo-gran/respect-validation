@@ -305,6 +305,6 @@ class CurrencyCode extends AbstractRule
 
     public function validate($input)
     {
-        return in_array(strtoupper($input), $this->currencyCodes, true);
+        return in_array(strtoupper((string) $input), $this->currencyCodes, true);
     }
 }

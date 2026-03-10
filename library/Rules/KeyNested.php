@@ -29,7 +29,7 @@ class KeyNested extends AbstractRelated
 
     private function getReferencePieces()
     {
-        return explode('.', rtrim($this->reference, '.'));
+        return explode('.', rtrim((string) $this->reference, '.'));
     }
 
     private function getValueFromArray($array, $key)

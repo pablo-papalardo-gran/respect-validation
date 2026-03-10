@@ -346,7 +346,7 @@ class CountryCode extends AbstractRule
     public function validate($input)
     {
         return in_array(
-            strtoupper($input),
+            strtoupper((string) $input),
             $this->getCountryCodeList($this->index),
             true
         );

@@ -25,7 +25,7 @@ class Bsn extends AbstractRule
      */
     public function validate($input)
     {
-        if (!ctype_digit($input)) {
+        if (!ctype_digit((string) $input)) {
             return false;
         }
 

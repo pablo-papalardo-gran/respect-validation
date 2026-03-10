@@ -15,7 +15,7 @@ class Pesel extends AbstractRule
 {
     public function validate($input)
     {
-        if (!preg_match('/^\d{11}$/', $input)) {
+        if (!preg_match('/^\d{11}$/', (string) $input)) {
             return false;
         }
 

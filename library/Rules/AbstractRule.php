@@ -46,12 +46,7 @@ abstract class AbstractRule implements Validatable
     {
         $exception = $this->createException();
         $name = $this->name ?: ValidationException::stringify($input);
-        $params = array_merge(
-            get_class_vars(__CLASS__),
-            get_object_vars($this),
-            $extraParams,
-            compact('input')
-        );
+        $params = [...get_class_vars(__CLASS__), ...get_object_vars($this), ...$extraParams, ...compact('input')];
         $exception->configure($name, $params);
         if (!is_null($this->template)) {
             $exception->setTemplate($this->template);

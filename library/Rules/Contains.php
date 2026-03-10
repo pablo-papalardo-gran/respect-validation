@@ -37,7 +37,7 @@ class Contains extends AbstractRule
             return in_array($this->containsValue, $input);
         }
 
-        return false !== mb_stripos($input, $this->containsValue, 0, mb_detect_encoding($input));
+        return false !== mb_stripos((string) $input, (string) $this->containsValue, 0, mb_detect_encoding((string) $input));
     }
 
     protected function validateIdentical($input)
@@ -46,6 +46,6 @@ class Contains extends AbstractRule
             return in_array($this->containsValue, $input, true);
         }
 
-        return false !== mb_strpos($input, $this->containsValue, 0, mb_detect_encoding($input));
+        return false !== mb_strpos((string) $input, (string) $this->containsValue, 0, mb_detect_encoding((string) $input));
     }
 }

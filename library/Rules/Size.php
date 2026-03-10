@@ -65,7 +65,7 @@ class Size extends AbstractRule
         $value = $size;
         $units = ['b', 'kb', 'mb', 'gb', 'tb', 'pb', 'eb', 'zb', 'yb'];
         foreach ($units as $exponent => $unit) {
-            if (!preg_match("/^(\d+(.\d+)?){$unit}$/i", $size, $matches)) {
+            if (!preg_match("/^(\d+(.\d+)?){$unit}$/i", (string) $size, $matches)) {
                 continue;
             }
             $value = $matches[1] * pow(1024, $exponent);

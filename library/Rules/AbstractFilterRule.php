@@ -30,7 +30,7 @@ abstract class AbstractFilterRule extends AbstractRule
 
     protected function filter($input)
     {
-        return str_replace(str_split($this->additionalChars), '', $input);
+        return str_replace(str_split((string) $this->additionalChars), '', $input);
     }
 
     public function validate($input)

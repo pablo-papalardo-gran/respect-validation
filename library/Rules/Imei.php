@@ -29,7 +29,7 @@ class Imei extends AbstractRule
         }
 
         $numbers = preg_replace('/\D/', '', $input);
-        if (strlen($numbers) != self::IMEI_SIZE) {
+        if (strlen((string) $numbers) != self::IMEI_SIZE) {
             return false;
         }
 

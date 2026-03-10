@@ -26,7 +26,7 @@ class Factory
     private function filterRulePrefix($rulePrefix)
     {
         $namespaceSeparator = '\\';
-        $rulePrefix = rtrim($rulePrefix, $namespaceSeparator);
+        $rulePrefix = rtrim((string) $rulePrefix, $namespaceSeparator);
 
         return $rulePrefix.$namespaceSeparator;
     }
@@ -48,7 +48,7 @@ class Factory
         }
 
         foreach ($this->getRulePrefixes() as $prefix) {
-            $className = $prefix.ucfirst($ruleName);
+            $className = $prefix.ucfirst((string) $ruleName);
             if (!class_exists($className)) {
                 continue;
             }

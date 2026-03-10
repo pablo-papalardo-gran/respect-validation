@@ -73,7 +73,7 @@ class Date extends AbstractRule
 
     private function hasDateFormat()
     {
-        return preg_match('/[djSFmMnYy]/', $this->format) > 0;
+        return preg_match('/[djSFmMnYy]/', (string) $this->format) > 0;
     }
 
     private function hasValidDate(array $info)

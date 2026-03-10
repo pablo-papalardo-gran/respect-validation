@@ -98,7 +98,7 @@ class NestedValidationException extends ValidationException implements IteratorA
     public function findRelated($path)
     {
         $target = $this;
-        $pieces = explode('.', $path);
+        $pieces = explode('.', (string) $path);
 
         while (!empty($pieces) && $target) {
             $piece = array_shift($pieces);
@@ -150,6 +150,7 @@ class NestedValidationException extends ValidationException implements IteratorA
     /**
      * @return SplObjectStorage
      */
+    #[\ReturnTypeWillChange]
     public function getIterator()
     {
         $childrenExceptions = new SplObjectStorage();

@@ -68,7 +68,7 @@ class ValidationException extends InvalidArgumentException implements ExceptionI
 
                 return ValidationException::stringify($value);
             },
-            $template
+            (string) $template
         );
     }
 
@@ -188,6 +188,7 @@ class ValidationException extends InvalidArgumentException implements ExceptionI
         return sprintf('`[object] (%s: %s)`', $class, str_replace('`', '', $properties));
     }
 
+    #[\ReturnTypeWillChange]
     public function __toString()
     {
         return $this->getMainMessage();
